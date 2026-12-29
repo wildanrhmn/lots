@@ -11,7 +11,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "e2e:testnet": "tsx scripts/e2e-testnet.ts",
-    "vectors": "tsx scripts/vectors.ts"
+    "vectors": "tsx scripts/vectors.ts",
+    "keeper": "tsx scripts/keeper.ts"
   },
   "dependencies": {
     "@noble/curves": "^2.5.2",
