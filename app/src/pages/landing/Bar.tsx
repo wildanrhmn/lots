@@ -33,9 +33,9 @@ export function Bar({ always = false }: { always?: boolean }) {
         Draws
       </NavLink>
       <div className={s.end}>
-        <Link to="/developers" className={s.dev}>
+        <NavLink to="/developers" className={s.dev} aria-label="Developers">
           Dev
-        </Link>
+        </NavLink>
         {wallet && always && (
           <span className={s.who} title={wallet.address}>
             <i /> {short(wallet.address)}
