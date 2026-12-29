@@ -45,7 +45,12 @@ export function timeOf(round: number, chain = QUICKNET): number {
 /** Fetches a round from the first relay that answers. */
 export async function fetchRound(
   round: number | 'latest',
-  { chain = QUICKNET, relays = RELAYS, signal }: { chain?: Chain; relays?: string[]; signal?: AbortSignal } = {},
+  {
+    chain = QUICKNET,
+    relays = RELAYS,
+    signal,
+    verify = true,
+  }: { chain?: Chain; relays?: string[]; signal?: AbortSignal; verify?: boolean } = {},
 ): Promise<Round> {
   let last: unknown;
   for (const relay of relays) {
@@ -53,7 +58,7 @@ export async function fetchRound(
       const res = await fetch(`${relay}/${chain.hash}/public/${round}`, { signal });
       if (!res.ok) throw new Error(`${relay} answered ${res.status}`);
       const body = (await res.json()) as Round;
-      if (!verifyRound(body, chain)) throw new Error(`${relay} sent an invalid signature for round ${body.round}`);
+      if (verify && !verifyRound(body, chain)) throw new Error(`${relay} sent an invalid signature for round ${body.round}`);
       return body;
     } catch (e) {
       if (signal?.aborted) throw e;
