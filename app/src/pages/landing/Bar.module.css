@@ -26,6 +26,7 @@
 .cta { padding: 0 16px; border-radius: 10px; }
 .dev:hover, .cta:hover { background: var(--white); }
 .mid:hover { color: var(--white); }
+.mid[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .who {
   display: inline-flex;
   align-items: center;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useWallet } from '../../hooks/useWallet';
 import { short } from '../../lib/format';
 import { Wordmark } from '../../ui/Wordmark';
@@ -29,9 +29,9 @@ export function Bar({ always = false }: { always?: boolean }) {
           <Wordmark ball="var(--yellow)" core="var(--coal)" />
         </a>
       )}
-      <Link to="/draws" className={s.mid}>
+      <NavLink to="/draws" className={s.mid}>
         Draws
-      </Link>
+      </NavLink>
       <div className={s.end}>
         <Link to="/developers" className={s.dev}>
           Dev
