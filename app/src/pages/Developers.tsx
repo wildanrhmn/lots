@@ -152,7 +152,13 @@ export function Developers() {
             Commit to a round while your outcome is still open. Once drand signs it, anyone hands in the signature and your
             contract gets 32 bytes nobody could have known.
           </p>
-          <p className={s.small}>The SDK lives in sdk/ of the Lots source: drand fetching, BLS checks in the browser and contract clients.</p>
+          <p className={s.small}>
+            The SDK lives in{' '}
+            <a href="https://github.com/wildanrhmn/lots/tree/main/sdk" target="_blank" rel="noreferrer">
+              sdk/ of the Lots source ↗
+            </a>
+            : drand fetching, BLS checks in the browser and contract clients.
+          </p>
         </div>
         <div className={s.block}>
           <div className={s.tabs} role="tablist" aria-label="Language">

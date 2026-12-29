@@ -59,6 +59,8 @@
 }
 .side p { margin: 16px 0 0; font: 400 16px/1.6 var(--body); }
 .side .small { color: #7c7c7c; font-size: 14px; }
+.side .small a { color: #d9d9d9; }
+.side .small a:hover { color: var(--yellow); }
 .side code, .api code { font-family: var(--mono); }
 .side code { color: #e3e3e3; font-size: 13px; }
 

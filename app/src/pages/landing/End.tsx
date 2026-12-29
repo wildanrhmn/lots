@@ -61,6 +61,9 @@ export function End() {
           <a href="https://drand.love" target="_blank" rel="noreferrer">
             drand ↗
           </a>
+          <a href="https://github.com/wildanrhmn/lots" target="_blank" rel="noreferrer">
+            Source ↗
+          </a>
           <a href="#top" className={s.top}>
             Back to top ↑
           </a>
