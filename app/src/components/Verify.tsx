@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DST, QUICKNET, verifyDraw, type Check } from '@lots/sdk';
 import type { Draw } from '../lib/lots';
-import s from '../pages/DrawPage.module.css';
+import s from './Verify.module.css';
 
 /** Re-checks a finished draw in this browser, from drand's own data. */
 export function Verify({ draw, winners }: { draw: Draw; winners: number[] }) {
@@ -29,17 +29,21 @@ export function Verify({ draw, winners }: { draw: Draw; winners: number[] }) {
 
   return (
     <section className={s.verify}>
-      <div className={s.verifyHead}>
+      <div className={s.head}>
+        <span className={s.chip}>Proof</span>
         <h2>Check it yourself</h2>
-        <button className={s.link} onClick={() => setRuns((n) => n + 1)}>
-          Run again
+        <p>Your browser just redid the draw from drand’s own data. It doesn’t trust Lots or Stellar for any of these.</p>
+        <button className={s.again} onClick={() => setRuns((n) => n + 1)}>
+          Run the checks again
         </button>
       </div>
       {error && <p className={s.error}>Couldn’t reach drand: {error}</p>}
-      <ul className={s.checks}>
+      <ul className={s.checks} key={runs}>
         {rows.map(([key, title, body]) => (
           <li key={key}>
-            <span className={`${s.stamp} ${check ? (check[key] ? s.ok : s.bad) : s.wait}`}>{check ? (check[key] ? '✓' : '✕') : '…'}</span>
+            <span className={`${s.stamp} ${check ? (check[key] ? s.ok : s.bad) : s.wait}`} aria-label={check ? (check[key] ? 'passed' : 'failed') : 'checking'}>
+              {check ? (check[key] ? '✓' : '✕') : ''}
+            </span>
             <div>
               <b>{title}</b>
               <span>{body}</span>
@@ -61,8 +65,10 @@ export function Verify({ draw, winners }: { draw: Draw; winners: number[] }) {
           <dd>{check.round.randomness}</dd>
           <dt>Hash-to-curve tag</dt>
           <dd>{DST}</dd>
-          <dt>Positions</dt>
-          <dd>{check.expected.join(', ') || 'none'}</dd>
+          <dt>Winners</dt>
+          <dd>
+            {check.expected.length ? `${check.expected.map((p) => `entry #${p + 1}`).join(', ')} (positions ${check.expected.join(', ')}, counted from 0)` : 'none'}
+          </dd>
         </dl>
       )}
     </section>

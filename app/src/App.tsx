@@ -10,7 +10,7 @@ import { Developers } from './pages/Developers';
 export function App() {
   // the landing hero carries its own wordmark and links; redesigned pages use its bar
   const path = useLocation().pathname;
-  const dark = path === '/new';
+  const dark = path === '/new' || path.startsWith('/d/');
   return (
     <>
       {dark ? <Bar always /> : path !== '/' && <Nav />}
