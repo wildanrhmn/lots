@@ -1,4 +1,5 @@
 import { Buffer } from 'buffer';
+import { SorobanDataBuilder } from '@stellar/stellar-sdk';
 import { hexToBytes, bytesToHex } from '@noble/hashes/utils.js';
 import { Client as LotsClient, type Draw, type Entrant } from './contracts/lots.ts';
 import { fetchRound, roundAt, timeOf, uncompressed, verifyRound, type Round } from './drand.ts';
@@ -29,10 +30,24 @@ export function roundFor(closesAt: number): number {
   return timeOf(r) >= closesAt + MIN_GAP ? r : r + 1;
 }
 
+// When a prize transfer fails inside `draw`, the rolled-back write isn't counted
+// by simulation but is by the network (seen on testnet: 1,592 bytes used vs
+// 1,484 simulated). Draws get headroom so a failed payout can't sink the tx.
+const EXTRA_WRITE_BYTES = 4096;
+const EXTRA_RESOURCE_FEE = 10_000n;
+
 /** Fetches the draw's round from drand and builds the `draw` call. */
 export async function runDraw(client: LotsClient, draw: Pick<Draw, 'id' | 'round'>) {
   const r = await fetchRound(Number(draw.round));
-  return client.draw({ id: draw.id, signature: Buffer.from(uncompressed(r.signature)) });
+  const tx = await client.draw({ id: draw.id, signature: Buffer.from(uncompressed(r.signature)) });
+  const json = JSON.parse(tx.toJSON());
+  const sim = new SorobanDataBuilder(json.simulationTransactionData).build();
+  json.simulationTransactionData = new SorobanDataBuilder(sim)
+    .setResources(sim.resources.instructions, sim.resources.diskReadBytes, sim.resources.writeBytes + EXTRA_WRITE_BYTES)
+    .setResourceFee(sim.resourceFee + EXTRA_RESOURCE_FEE)
+    .build()
+    .toXDR('base64');
+  return client.fromJSON.draw(JSON.stringify(json));
 }
 
 export interface Check {
