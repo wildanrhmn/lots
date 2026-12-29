@@ -743,3 +743,18 @@ fn largest_draws_fit_the_network_limits() {
         assert!(cpu < 400_000_000 / 4 && mem < 41_943_040 / 2);
     }
 }
+
+#[test]
+fn matches_the_sdk_vectors() {
+    let env = Env::default();
+    env.cost_estimate().budget().reset_unlimited();
+    let vectors: serde_json::Value = serde_json::from_str(include_str!("../../../fixtures/pick-vectors.json")).unwrap();
+    for v in vectors.as_array().unwrap() {
+        let r: [u8; 32] = hex::decode(v["randomness"].as_str().unwrap()).unwrap().try_into().unwrap();
+        let seed = pick::seed(&env, &BytesN::from_array(&env, &r), v["id"].as_u64().unwrap());
+        let got = pick::pick(&env, seed, v["n"].as_u64().unwrap() as u32, v["k"].as_u64().unwrap() as u32);
+        let want: StdVec<u32> = v["winners"].as_array().unwrap().iter().map(|w| w.as_u64().unwrap() as u32).collect();
+        assert_eq!(got.iter().collect::<StdVec<_>>(), want, "{v}");
+        assert_eq!(want, reference(r, v["id"].as_u64().unwrap(), v["n"].as_u64().unwrap() as u32, v["k"].as_u64().unwrap() as u32));
+    }
+}

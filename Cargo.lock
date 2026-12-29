@@ -1202,6 +1202,7 @@ dependencies = [
  "beacon",
  "bls12_381",
  "hex",
+ "serde_json",
  "sha2",
  "soroban-sdk",
 ]
