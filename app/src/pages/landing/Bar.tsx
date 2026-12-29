@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { useWallet } from '../../hooks/useWallet';
-import { short } from '../../lib/format';
+import { WalletButton } from '../../components/Connect';
 import { Wordmark } from '../../ui/Wordmark';
 import s from './Bar.module.css';
 
 /** On the landing it appears once the ink panel has covered the hero; elsewhere it's always there. */
 export function Bar({ always = false }: { always?: boolean }) {
   const [shown, setShown] = useState(always);
-  const { wallet } = useWallet();
   const here = useLocation().pathname;
   useEffect(() => {
     if (always) return;
@@ -36,11 +34,7 @@ export function Bar({ always = false }: { always?: boolean }) {
         <NavLink to="/developers" className={s.dev} aria-label="Developers">
           Dev
         </NavLink>
-        {wallet && always && (
-          <span className={s.who} title={wallet.address}>
-            <i /> {short(wallet.address)}
-          </span>
-        )}
+        {always && <WalletButton className={s.who} idle={s.idle} />}
         {here !== '/new' && (
           <Link to="/new" className={s.cta}>
             Start a draw

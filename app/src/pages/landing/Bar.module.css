@@ -37,11 +37,15 @@
   border-radius: 10px;
   background: #1d1d1d;
   color: #d9d9d9;
+  border: 0;
   font: 500 13px/1 var(--mono);
+  cursor: pointer;
 }
+.who:hover { background: #2a2a2a; color: var(--white); }
+.idle { font: 800 13px/1 var(--grot); font-stretch: 112%; text-transform: uppercase; }
 .who i { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
 
 @media (max-width: 640px) {
-  .mid, .dev { display: none; }
+  .mid, .dev, .idle { display: none; }
   .bar { grid-template-columns: 1fr auto; }
 }
