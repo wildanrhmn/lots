@@ -1,0 +1,7 @@
+.word {
+  display: inline-flex;
+  align-items: baseline;
+  font: 700 1em/1 var(--brand);
+  letter-spacing: -0.04em;
+}
+.ball { width: 0.56em; height: 0.56em; margin: 0 0.02em; flex: none; }

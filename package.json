@@ -1,6 +1,11 @@
 {
   "name": "lots",
   "private": true,
-  "workspaces": ["sdk"],
-  "engines": { "node": ">=22.18" }
+  "workspaces": [
+    "sdk",
+    "app"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  }
 }

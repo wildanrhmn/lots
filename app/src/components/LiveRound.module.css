@@ -1,0 +1,26 @@
+.ticket {
+  position: relative;
+  background: var(--sheet);
+  border-radius: 22px;
+  padding: 26px 28px 22px;
+  box-shadow: 0 1px 0 var(--line), 0 30px 60px -30px rgb(16 24 40 / 0.25);
+}
+.label { font: 500 11px/1 var(--mono); color: var(--ink-3); letter-spacing: 0.02em; }
+.round { font: 600 clamp(44px, 6vw, 68px)/1 var(--display); letter-spacing: -0.03em; margin: 10px 0 22px; font-variant-numeric: tabular-nums; }
+.hex { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 6px 14px; font: 400 14px/1.4 var(--mono); color: var(--ink-2); margin-top: 10px; }
+.hex span { animation: in 0.5s both; }
+@keyframes in { from { opacity: 0; transform: translateY(4px); filter: blur(3px); } }
+.tear { position: relative; border-top: 2px dashed var(--line); margin: 26px -28px 18px; }
+/* notches where the stub tears off */
+.tear::before, .tear::after { content: ''; position: absolute; top: -14px; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); }
+.tear::before { left: -13px; }
+.tear::after { right: -13px; }
+.check { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.stamp { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--cobalt); color: var(--paper); flex: none; }
+.stamp.bad { background: var(--red); }
+.muted { color: var(--ink-2); font-weight: 400; }
+.next { display: flex; align-items: center; gap: 12px; margin-top: 14px; font: 400 12px/1 var(--mono); color: var(--ink-3); }
+.bar { flex: 1; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ticket); transform-origin: left; animation: fill linear forwards; }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.waiting { min-height: 330px; display: grid; place-items: center; color: var(--ink-3); font: 400 13px var(--mono); }

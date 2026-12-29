@@ -1,0 +1,39 @@
+:root {
+  --paper: #eef1f6;
+  --sheet: #f8f9fc;
+  --ink: #101828;
+  --ink-2: #475467;
+  --ink-3: #98a2b3;
+  --line: #d5dae3;
+  --cobalt: #2b46f5;
+  --cobalt-ink: #1a2db8;
+  --ticket: #ffc93c;
+  --red: #d92d20;
+  --green: #12805c;
+
+  --yellow: #fdda24;
+  --coal: #0f0f0f;
+  --white: #ffffff;
+
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --body: 'Figtree Variable', system-ui, sans-serif;
+  --mono: 'Martian Mono', ui-monospace, monospace;
+  --grot: 'Archivo Variable', system-ui, sans-serif;
+  --brand: 'Unbounded Variable', system-ui, sans-serif;
+
+  --r: 14px;
+  --page: min(1180px, 100% - 48px);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--ticket); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
