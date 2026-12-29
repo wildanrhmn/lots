@@ -2,7 +2,6 @@ import { Buffer } from 'buffer';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import '@fontsource-variable/bricolage-grotesque/index.css';
 import '@fontsource-variable/figtree/index.css';
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/unbounded/index.css';

@@ -1,0 +1,13 @@
+{
+  "name": "Lots: draws nobody can rig",
+  "short_name": "Lots",
+  "description": "Pick winners with a random number nobody knows yet. Every draw is tied to a future drand round and checked on Stellar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
