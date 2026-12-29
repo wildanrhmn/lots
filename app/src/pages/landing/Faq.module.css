@@ -1,0 +1,90 @@
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: start;
+  padding: clamp(110px, 12vw, 190px) 0 80px;
+}
+
+.side { position: sticky; top: 110px; }
+.chip {
+  display: inline-block;
+  padding: 5px 9px 4px;
+  border-radius: 5px;
+  background: var(--yellow);
+  color: var(--coal);
+  font: 600 13px/1.2 var(--body);
+}
+.h2 {
+  margin: 22px 0 0;
+  color: var(--yellow);
+  font: 800 clamp(44px, 6.4vw, 112px) / 0.9 var(--grot);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #2a2a2a; }
+.list li { border-bottom: 1px solid #2a2a2a; }
+.list h3 { margin: 0; }
+.list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 0;
+  border: 0;
+  background: none;
+  color: #d9d9d9;
+  font: 400 clamp(20px, 1.9vw, 30px) / 1.2 var(--body);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.list button:hover { color: var(--white); }
+.list button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+.list svg {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 50%;
+  background: #1f1f1f;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.25s, color 0.25s;
+}
+.on button { color: var(--yellow); }
+.on svg { transform: rotate(45deg); background: var(--yellow); color: var(--coal); }
+
+.answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease; }
+.answer > div { overflow: hidden; }
+.on .answer { grid-template-rows: 1fr; }
+.answer p { max-width: 600px; margin: 0; padding: 0 68px 28px 0; color: #a3a3a3; font: 400 16px/1.6 var(--body); }
+
+.now {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: #d9d9d9;
+  font: 500 12px/1.5 var(--mono);
+}
+.now i { flex: none; width: 8px; height: 8px; border-radius: 50%; animation: blink 0.9s ease-out; }
+.ok { background: var(--yellow); }
+.bad { background: #ff5a4f; }
+@keyframes blink { from { box-shadow: 0 0 0 6px rgb(253 218 36 / 0.35); } }
+
+@media (max-width: 900px) {
+  .faq { grid-template-columns: 1fr; }
+  .side { position: static; }
+  .answer p { padding-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer, .list svg { transition: none; }
+  .now i { animation: none; }
+}

@@ -1,0 +1,98 @@
+.end {
+  position: relative;
+  overflow: hidden;
+  margin-top: clamp(80px, 9vw, 140px);
+  padding: clamp(48px, 7vw, 120px) clamp(28px, 5vw, 88px);
+  border-radius: 28px;
+  background: var(--yellow);
+  color: var(--coal);
+}
+
+/* the hero's ball, landing again each round */
+.ball {
+  position: absolute;
+  right: -9vw;
+  top: 50%;
+  width: clamp(260px, 38vw, 620px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    var(--coal) 0 56%,
+    rgb(15 15 15 / 0.92) 63%,
+    rgb(15 15 15 / 0.7) 72%,
+    rgb(15 15 15 / 0.4) 82%,
+    rgb(15 15 15 / 0.14) 92%,
+    transparent 100%
+  );
+  animation: land 0.9s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes land { from { scale: 0.94; } }
+
+.h2 {
+  position: relative;
+  margin: 0;
+  max-width: 11ch;
+  font: 850 clamp(46px, 7.4vw, 136px) / 0.88 var(--grot);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.live {
+  position: relative;
+  max-width: 520px;
+  margin: clamp(28px, 3vw, 44px) 0 32px;
+  font: 400 18px/1.55 var(--body);
+}
+.live b { font: 700 1.05em var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.live number-flow-react { --number-flow-mask-height: 0.1em; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.clock { display: inline-block; min-width: 3.6ch; }
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  border-radius: 12px;
+  background: var(--coal);
+  color: var(--yellow);
+  font: 700 18px/1 var(--body);
+  text-decoration: none;
+  transition: gap 0.25s;
+}
+.cta:hover { gap: 18px; }
+.cta:focus-visible { outline: 2px solid var(--coal); outline-offset: 4px; }
+.cta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.foot { display: flow-root; padding-top: clamp(56px, 6vw, 96px); }
+.links { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.links a { color: #d9d9d9; font: 500 16px/1.4 var(--body); text-decoration: none; }
+.links a:hover { color: var(--yellow); }
+.top { margin-left: auto; }
+.note { margin: 14px 0 0; color: #7c7c7c; font: 400 13px/1.5 var(--mono); }
+
+/* the wordmark set as wide as the page */
+.mark {
+  display: block;
+  width: fit-content;
+  margin: clamp(32px, 4vw, 64px) auto -0.1em;
+  color: var(--yellow);
+  font-size: 41.5vw;
+  line-height: 1;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .end { border-radius: 20px; }
+  .ball { right: -30vw; top: auto; bottom: -20vw; translate: none; opacity: 0.9; }
+  .live { font-size: 16px; }
+  .top { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ball { animation: none; }
+}

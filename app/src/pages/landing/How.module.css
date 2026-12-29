@@ -1,0 +1,68 @@
+.how { padding: clamp(96px, 12vw, 180px) 0 40px; }
+
+.chip {
+  display: inline-block;
+  padding: 5px 9px 4px;
+  border-radius: 5px;
+  background: var(--yellow);
+  color: var(--coal);
+  font: 600 13px/1.2 var(--body);
+  white-space: nowrap;
+}
+
+.h2 {
+  margin: 22px 0 0;
+  color: var(--yellow);
+  font: 800 clamp(34px, 4.6vw, 78px) / 0.95 var(--grot);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.steps {
+  list-style: none;
+  margin: clamp(56px, 8vw, 120px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.steps li { display: grid; justify-items: center; text-align: center; align-content: start; }
+.steps h3 {
+  margin: 28px 0 14px;
+  color: var(--yellow);
+  font: 800 clamp(20px, 1.9vw, 28px) / 1 var(--grot);
+  font-stretch: 112%;
+  text-transform: uppercase;
+}
+.steps p { max-width: 300px; margin: 16px 0 0; color: #a3a3a3; font: 400 15px/1.55 var(--body); }
+
+.shape { width: min(240px, 60vw); height: auto; overflow: visible; }
+
+.spin { transform-box: fill-box; transform-origin: center; animation: turn 26s linear infinite; }
+.spinBack { transform-box: fill-box; transform-origin: center; animation: turn 18s linear infinite reverse; }
+@keyframes turn { to { rotate: 360deg; } }
+
+/* fills once per drand round */
+.arc { stroke-dasharray: 100; animation: fill 3s linear infinite; }
+@keyframes fill {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* a ring leaves the ball as each round lands */
+.ripple { transform-box: fill-box; transform-origin: center; animation: ripple 3s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; }
+@keyframes ripple {
+  0% { scale: 1; opacity: 0.9; }
+  60%, 100% { scale: 1.7; opacity: 0; }
+}
+
+@media (max-width: 820px) {
+  .steps { grid-template-columns: 1fr; gap: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin, .spinBack, .arc, .ripple { animation: none; }
+  .arc { stroke-dashoffset: 0; }
+  .ripple { opacity: 0; }
+}

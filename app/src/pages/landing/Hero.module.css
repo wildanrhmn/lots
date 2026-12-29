@@ -1,0 +1,172 @@
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--yellow);
+  color: var(--coal);
+  isolation: isolate;
+}
+
+.field { position: absolute; inset: 0; pointer-events: none; }
+.dot { fill: var(--coal); }
+.lit { fill: var(--yellow); }
+
+/* soft-edged ink ball, like a lottery ball seen through a lens */
+.ball {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    var(--coal) 0 56%,
+    rgb(15 15 15 / 0.92) 63%,
+    rgb(15 15 15 / 0.7) 72%,
+    rgb(15 15 15 / 0.4) 82%,
+    rgb(15 15 15 / 0.14) 92%,
+    rgb(15 15 15 / 0) 100%
+  );
+  animation: land 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes land {
+  0% { scale: 1; }
+  18% { scale: 1.035; }
+  100% { scale: 1; }
+}
+
+.hands line { stroke: var(--yellow); stroke-width: 3; stroke-linecap: round; }
+.hands circle { fill: var(--yellow); }
+.hour line { stroke-width: 3.5; }
+.sec line { stroke-width: 2; }
+.sec circle { r: 4px; }
+.step { transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.pin { fill: var(--yellow); }
+
+.digits {
+  margin: 0;
+  font: 850 min(18vw, 34svh) / 0.74 var(--grot);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.digits > span { position: absolute; line-height: 0.74; }
+/* NumberFlow pads itself for the rolling mask; keep the glyphs on the edges */
+.digits number-flow-react { --number-flow-mask-height: 0.06em; line-height: 0.74; }
+.c0 { left: 1.1vw; top: 1.6vw; }
+.c1 { right: 1.1vw; top: 1.6vw; }
+.c2 { left: 1.1vw; bottom: 1.4vw; }
+.c3 { right: 1.1vw; bottom: 1.4vw; }
+
+.brand {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  translate: -50% 0;
+  font-size: 30px;
+  text-decoration: none;
+  color: var(--coal);
+}
+
+.ask,
+.tile {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--coal);
+  color: var(--yellow);
+  cursor: pointer;
+  font: 700 20px/1 var(--grot);
+  text-decoration: none;
+}
+.ask { position: absolute; left: 5vw; top: 50%; translate: 0 -50%; z-index: 3; }
+.ask:hover, .tile:hover { background: #2a2a2a; }
+
+.note {
+  position: absolute;
+  z-index: 3;
+  left: calc(5vw + 52px);
+  top: 50%;
+  translate: 0 -50%;
+  width: min(340px, 80vw);
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--coal);
+  color: #cfcfcf;
+  font: 400 14px/1.55 var(--body);
+  animation: pop 0.25s ease-out;
+}
+.note p { margin: 0 0 10px; }
+.note p:last-child { margin: 0; }
+.noteHead { color: var(--white); font-weight: 600; }
+.noteHead b { color: var(--yellow); font-variant-numeric: tabular-nums; }
+.check { display: flex; align-items: center; gap: 8px; font: 500 12px/1.4 var(--mono); color: #969696; }
+.check i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.ok { background: var(--yellow); }
+.bad { background: #ff5a4f; }
+@keyframes pop { from { opacity: 0; translate: -6px -50%; } }
+
+.side {
+  position: absolute;
+  right: 2.4vw;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: 100px;
+  z-index: 3;
+}
+.round { border-radius: 50%; }
+.tile { position: relative; }
+.tile svg { width: 18px; height: 18px; fill: var(--yellow); stroke: var(--yellow); stroke-width: 2.2; stroke-linecap: round; }
+.tip {
+  position: absolute;
+  right: calc(100% + 10px);
+  white-space: nowrap;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: var(--coal);
+  color: var(--yellow);
+  font: 600 13px/1 var(--body);
+  opacity: 0;
+  translate: 6px 0;
+  transition: opacity 0.2s, translate 0.2s;
+  pointer-events: none;
+}
+.tile:hover .tip, .tile:focus-visible .tip { opacity: 1; translate: 0 0; }
+
+.down {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: var(--coal);
+  text-decoration: none;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.down svg { width: 12px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero :focus-visible { outline: 2px solid var(--coal); outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .digits { font-size: 24vw; }
+  .brand { font-size: 24px; top: 24px; }
+  .ask { left: 16px; }
+  .side { right: 16px; gap: 64px; }
+  .note { left: 16px; top: auto; bottom: 86px; translate: none; width: calc(100vw - 32px); }
+  .down span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ball { animation: none; }
+  .step { transition: none; }
+}
