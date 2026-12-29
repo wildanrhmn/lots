@@ -26,6 +26,18 @@
 .cta { padding: 0 16px; border-radius: 10px; }
 .dev:hover, .cta:hover { background: var(--white); }
 .mid:hover { color: var(--white); }
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #1d1d1d;
+  color: #d9d9d9;
+  font: 500 13px/1 var(--mono);
+}
+.who i { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
 
 @media (max-width: 640px) {
   .mid, .dev { display: none; }

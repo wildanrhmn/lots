@@ -1,5 +1,6 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Nav } from './components/Nav';
+import { Bar } from './pages/landing/Bar';
 import { Landing } from './pages/Landing';
 import { NewDraw } from './pages/NewDraw';
 import { DrawPage } from './pages/DrawPage';
@@ -7,11 +8,12 @@ import { Draws } from './pages/Draws';
 import { Developers } from './pages/Developers';
 
 export function App() {
-  // the landing hero carries its own wordmark and links
-  const bare = useLocation().pathname === '/';
+  // the landing hero carries its own wordmark and links; redesigned pages use its bar
+  const path = useLocation().pathname;
+  const dark = path === '/new';
   return (
     <>
-      {!bare && <Nav />}
+      {dark ? <Bar always /> : path !== '/' && <Nav />}
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/new" element={<NewDraw />} />
