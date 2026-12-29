@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  <a href="https://lots-xlm.vercel.app">Live app</a> ·
+  <a href="https://lots-xlm.vercel.app/new">Start a draw</a> ·
+  <a href="https://lots-xlm.vercel.app/d/17">Check a draw</a> ·
+  <a href="https://lots-xlm.vercel.app/d/18">Join the open giveaway</a> ·
   <a href="docs/testnet-runs.md">Testnet run log</a> ·
   <a href="#proven-on-testnet">Testnet draws</a> ·
   <a href="#use-the-beacon-from-your-contract">Use the beacon</a> ·
@@ -128,6 +132,7 @@ they can receive it. After 30 days the organizer can `reclaim` what is still unp
 | Lots | [`CCDJG2SJRBFQWRRCYC3CY2JM6Z4QNDCBCX3KKSZSKUUWJQ7D4AA3AJ6F`](https://stellar.expert/explorer/testnet/contract/CCDJG2SJRBFQWRRCYC3CY2JM6Z4QNDCBCX3KKSZSKUUWJQ7D4AA3AJ6F) |
 | Beacon WASM | `258cbbd4aa3ff5594af273fce22df9af97b53857c4373056e24f22d795e397a4` |
 | Lots WASM | `2f746977a61bbea97a9b51699b4ab7d3e253c06750bb15de300106218c648ffc` |
+| App | [lots-xlm.vercel.app](https://lots-xlm.vercel.app) |
 | drand chain | quicknet, `52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971` |
 
 Rebuilding with the pinned toolchain (`stellar contract build`) gives the same two WASM hashes as
@@ -268,6 +273,14 @@ flowchart TB
 ```
 
 ## How to run
+
+**Try it live**
+
+1. Open [lots-xlm.vercel.app/d/17](https://lots-xlm.vercel.app/d/17). The page fetches drand round
+   35,254,806, checks its signature in your browser and re-runs the pick: three green checks.
+2. Press **Start a draw**, choose **Use a demo wallet**, and make a draw that closes in a couple of
+   minutes. Its page counts down to the round, lets you run it, and checks the result.
+3. Or join [draw 18](https://lots-xlm.vercel.app/d/18), a giveaway open until 20 Jan 2027.
 
 **Run it yourself.** You need:
 

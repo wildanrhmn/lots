@@ -1,0 +1,8 @@
+/target
+node_modules
+/app/dist
+/contracts
+/fixtures
+/docs
+.env
+.env.local
